@@ -10,6 +10,7 @@ import {
 
 const navigationItems = [
   { name: "Home", path: "/" },
+  { name: "KPL AUCTION", path: "/kpl-auction" },
   { name: "AI Photo Studio", path: "/ai-photo-studio" },
   { name: "Poster Studio", path: "/poster-studio" },
   { name: "Business Studio", path: "/business-studio" },
@@ -70,7 +71,7 @@ function Header() {
                 to={item.path}
                 end={item.path === "/"}
                 className={({ isActive }) =>
-                  (isActive ? "nav-link active" : "nav-link")
+                  `${isActive ? "nav-link active" : "nav-link"}${item.path === "/kpl-auction" ? " nav-link-auction" : ""}`
                 }
               >
                 {item.name}

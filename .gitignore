@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+
+# Local Supabase and release workspaces
+supabase/.temp/
+.live-release/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -36,6 +36,8 @@ import AdminBlogPreview from "./pages/admin/AdminBlogPreview";
 import AdminTemplateFactory from "./pages/admin/AdminTemplateFactory";
 import Studio from "./pages/Studio";
 import Live from "./pages/public/Live";
+import KplAuction from "./pages/public/KplAuction";
+import KplAuctionBigScreen from "./pages/public/KplAuctionBigScreen";
 import PrivacyPolicy from "./pages/public/PrivacyPolicy";
 import Terms from "./pages/public/Terms";
 import RefundPolicy from "./pages/public/RefundPolicy";
@@ -45,6 +47,8 @@ function App() {
   return (
     <Routes>
       <Route element={<PublicLayout />}>
+        <Route path="kpl-auction" element={<KplAuction />} />
+        <Route path="kpl-auction/big-screen" element={<KplAuctionBigScreen />} />
         <Route path="live" element={<Live />} />
         <Route index element={<Home />} />
         <Route path="ai-photo-studio" element={<AiPhotoStudio />} />

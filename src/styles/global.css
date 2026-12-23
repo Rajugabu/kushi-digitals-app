@@ -1056,6 +1056,18 @@ svg {
   left: 10px;
 }
 
+.nav-link-auction {
+  color: #f5d783;
+  font-weight: 850;
+  letter-spacing: 0.045em;
+}
+
+.nav-link-auction:hover,
+.nav-link-auction.active {
+  color: #ffe8a6;
+  text-shadow: 0 0 18px rgba(245, 196, 83, 0.35);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
