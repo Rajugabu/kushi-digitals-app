@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicLayout from "./layouts/PublicLayout";
@@ -36,8 +37,8 @@ import AdminBlogPreview from "./pages/admin/AdminBlogPreview";
 import AdminTemplateFactory from "./pages/admin/AdminTemplateFactory";
 import Studio from "./pages/Studio";
 import Live from "./pages/public/Live";
-import KplAuction from "./pages/public/KplAuction";
-import KplAuctionBigScreen from "./pages/public/KplAuctionBigScreen";
+const KplAuction = lazy(() => import("./pages/public/KplAuction"));
+const KplAuctionBigScreen = lazy(() => import("./pages/public/KplAuctionBigScreen"));
 import PrivacyPolicy from "./pages/public/PrivacyPolicy";
 import Terms from "./pages/public/Terms";
 import RefundPolicy from "./pages/public/RefundPolicy";
@@ -45,7 +46,8 @@ import ShippingPolicy from "./pages/public/ShippingPolicy";
 
 function App() {
   return (
-    <Routes>
+    <Suspense fallback={null}>
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route path="kpl-auction" element={<KplAuction />} />
         <Route path="kpl-auction/big-screen" element={<KplAuctionBigScreen />} />
@@ -111,7 +113,8 @@ function App() {
       </Route>
 
       <Route path="*" element={<NotFound />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 

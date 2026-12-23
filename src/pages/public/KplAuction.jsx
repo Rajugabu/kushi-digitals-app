@@ -6,7 +6,11 @@ function KplAuction() {
   useEffect(() => {
     window.kplAuctionSupabase = supabase;
     window.dispatchEvent(new Event("kpl-auction-supabase-ready"));
-    return () => { delete window.kplAuctionSupabase; };
+    return () => {
+      window.kplAuctionCleanup?.();
+      delete window.kplAuctionCleanup;
+      delete window.kplAuctionSupabase;
+    };
   }, []);
 
   return (
